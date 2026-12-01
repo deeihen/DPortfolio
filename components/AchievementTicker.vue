@@ -20,7 +20,7 @@ const items = [
   { status: 'verified', text: 'Introduction to Cybersecurity', by: 'Cisco' },
   { status: 'verified', text: 'Cybersecurity Fundamentals', by: 'IBM SkillsBuild' },
   { status: 'studying', text: 'BS Computer Science', by: 'Taguig City University' },
-  { status: 'verified', text: 'Working in a Digital World', by: 'IBM SkillsBuild' },
+  { status: 'verified', text: 'Working in a Digital World: Professional Skills', by: 'IBM SkillsBuild' },
   { status: 'target', text: 'Certified in Cybersecurity', by: 'ISC2' },
   { status: 'target', text: 'Security+', by: 'CompTIA' },
 ]
