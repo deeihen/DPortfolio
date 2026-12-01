@@ -30,8 +30,8 @@ const projects = [
     kind: 'emergency response platform',
     year: '2026',
     role: 'backend + documentation · team of 4',
-    summary: 'Connects Taguig residents with the Command Center of Taguig by live voice, video or chat. Coordinators triage each call, log the incident and dispatch Police, Fire, Medical or DRRMO from one real-time workspace. In production for the city.',
-    stack: ['Next.js', 'NestJS', 'Socket.IO', 'PostgreSQL', 'Prisma', 'Docker', 'AWS'],
+    summary: 'Connects Taguig residents with the Command Center of Taguig by live voice, video or chat. Coordinators triage each call, log the incident, pinpoint its location and dispatch Police, Fire, Medical or DRRMO from one real-time workspace. In production for the city.',
+    stack: ['Next.js', 'React', 'TypeScript', 'NestJS', 'Socket.IO', 'PostgreSQL', 'Prisma', 'Docker', 'AWS'],
     links: [
       { label: 'live', href: 'https://rescuelinktaguig.com' },
       { label: 'code', href: 'https://github.com/emergencyadmincenter/rescue-link-taguig' },
@@ -42,22 +42,10 @@ const projects = [
     kind: 'AppBuildersPH Hackathon',
     year: '2026',
     role: 'team of 3',
-    summary: 'Offline oral-reading assessment for Filipino teachers. On-device speech recognition suggests reading marks in English and Filipino, and learner audio never leaves the device.',
+    summary: 'Offline oral-reading assessment for Filipino teachers. On-device speech recognition suggests reading marks in English and Filipino, and learner audio never leaves the device. Selected as a wildcard to pitch to the judges.',
     stack: ['local AI', 'on-device speech recognition'],
     links: [
       { label: 'demo', href: 'https://www.linkedin.com/in/mark-dennis-concha-2ab10a316/recent-activity/all/' },
-    ],
-  },
-  {
-    title: '.Js',
-    kind: 'free JavaScript course',
-    year: '2026',
-    role: 'solo build',
-    summary: 'JavaScript from "Hello, World!" for complete beginners: 21 short lessons you read, run and check in the browser. No account, no install, and progress stays on your device.',
-    stack: ['Next.js', 'React', 'Three.js', 'GSAP'],
-    links: [
-      { label: 'live', href: 'https://dotjsv2.vercel.app' },
-      { label: 'code', href: 'https://github.com/deeihen/dotjs' },
     ],
   },
   {
@@ -70,6 +58,18 @@ const projects = [
     links: [
       { label: 'live', href: 'https://paddock101.vercel.app' },
       { label: 'code', href: 'https://github.com/deeihen/Paddock101' },
+    ],
+  },
+  {
+    title: '.Js',
+    kind: 'free JavaScript course',
+    year: '2026',
+    role: 'solo build',
+    summary: 'JavaScript from "Hello, World!" for complete beginners: 21 short lessons you read, run and check in the browser. No account, no install, and progress stays on your device.',
+    stack: ['Next.js', 'React', 'Three.js', 'GSAP'],
+    links: [
+      { label: 'live', href: 'https://dotjsv2.vercel.app' },
+      { label: 'code', href: 'https://github.com/deeihen/dotjs' },
     ],
   },
 ]
@@ -96,7 +96,7 @@ useMotion((motion) => {
 
 .work__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gap);
 }
 .card { display: flex; flex-direction: column; transition: border-color 0.3s var(--ease), transform 0.4s var(--ease); }

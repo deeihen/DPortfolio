@@ -6,7 +6,7 @@
 
     <ol class="edu__list">
       <li v-for="e in schools" :key="e.level" class="panel edu__item">
-        <p class="edu__years mono"><span>{{ e.from }}</span><span class="edu__dash" aria-hidden="true" /><span :class="{ ok: e.current }">{{ e.to }}</span></p>
+        <p class="edu__years mono"><span>{{ e.from }}</span><span class="edu__dash" aria-hidden="true" /><span :class="{ ok: e.current }">{{ e.to }}</span><span v-if="e.note" class="edu__note muted">({{ e.note }})</span></p>
         <div class="edu__text">
           <img class="edu__logo" src="/icons/tcu.png" alt="Taguig City University seal" width="330" height="330" loading="lazy" />
           <p class="edu__level mono muted">{{ e.level }}<span v-if="e.current" class="chip studying">current</span></p>
@@ -22,7 +22,7 @@
 import { gsap } from 'gsap'
 
 const schools = [
-  { level: 'college', program: 'BS Computer Science', from: '2023', to: '2027', current: true },
+  { level: 'college', program: 'BS Computer Science', from: '2023', to: '2027', note: 'expected', current: true },
   { level: 'senior high school', program: 'STEM-PTECH strand', from: '2021', to: '2023' },
 ]
 
@@ -60,6 +60,7 @@ useMotion((motion) => {
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
+.edu__note { align-self: flex-end; margin-bottom: 0.4em; font-size: 0.22em; font-weight: 400; letter-spacing: 0; }
 .edu__dash { width: 0.7em; height: 0.08em; background: var(--muted); transform-origin: 0 50%; }
 
 .edu__text {

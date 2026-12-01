@@ -25,10 +25,10 @@
       </ul>
 
       <div id="practice-artifact" class="panel practice__artifact" role="tabpanel" data-reveal style="--i: 2">
-        <div class="panel__bar"><span>{{ skills[active].file }}</span><span>{{ skills[active].tools }}</span></div>
-        <p class="artifact__desc">{{ skills[active].desc }}</p>
+        <div class="panel__bar"><span>{{ current.file }}</span><span>{{ current.tools }}</span></div>
+        <p class="artifact__desc">{{ current.desc }}</p>
         <Transition name="swap" mode="out-in">
-          <pre :key="active"><code>{{ skills[active].code }}</code></pre>
+          <pre :key="active"><code>{{ current.code }}</code></pre>
         </Transition>
       </div>
     </div>
@@ -37,92 +37,6 @@
 
 <script setup>
 const skills = [
-  {
-    group: 'soc analysis',
-    name: 'Log analysis',
-    tools: 'Splunk',
-    file: 'search.spl',
-    desc: 'Reading what systems say about themselves: who logged in, from where, what failed. This search finds addresses that failed many times and then got in.',
-    code: `index=linux sourcetype=linux_secure
-  ("Failed password" OR "Accepted password")
-| rex "from (?<src_ip>\\d+\\.\\d+\\.\\d+\\.\\d+)"
-| stats count(eval(searchmatch("Failed"))) AS failures
-        count(eval(searchmatch("Accepted"))) AS successes
-        BY src_ip, host
-| where failures >= 5 AND successes > 0
-| sort - failures`,
-  },
-  {
-    group: 'soc analysis',
-    name: 'Threat detection',
-    tools: 'Sigma, ATT&CK',
-    file: 'new_local_admin.yml',
-    desc: 'Turning an attacker technique into a rule that fires on it. This one catches a user being added to the local Administrators group (T1136).',
-    code: `title: User Added to Local Administrators
-status: experimental
-logsource:
-  product: windows
-  service: security
-detection:
-  selection:
-    EventID: 4732
-    TargetUserName: 'Administrators'
-  condition: selection
-level: medium
-tags:
-  - attack.persistence
-  - attack.t1136.001`,
-  },
-  {
-    group: 'soc analysis',
-    name: 'Incident response',
-    tools: 'NIST SP 800-61',
-    file: 'playbook_ssh_bruteforce.md',
-    desc: 'Knowing what to do in the first minutes, in order. My checklist for a confirmed SSH brute-force login.',
-    code: `[ ] 1. Confirm: failed burst + accepted login, same source
-[ ] 2. Contain: kill session, lock account, block source IP
-[ ] 3. Scope: what did the session run? (sudo, auth, bash_history)
-[ ] 4. Eradicate: remove dropped files, rotate credentials
-[ ] 5. Recover: key-only SSH, fail2ban, MFA on bastion
-[ ] 6. Report: timeline, IOCs, ATT&CK mapping, lessons`,
-  },
-  {
-    group: 'soc analysis',
-    name: 'Network traffic',
-    tools: 'Wireshark, tshark',
-    file: 'capture.pcap',
-    desc: 'Following a conversation packet by packet to see what left the network and where it went.',
-    code: `$ tshark -r capture.pcap -Y "http.request" \\
-    -T fields -e ip.src -e ip.dst -e http.host -e http.request.uri
-10.0.0.23    198.51.100.7   update-check.example   /x.sh
-10.0.0.23    198.51.100.7   update-check.example   /beacon?id=7f3a
-10.0.0.23    198.51.100.7   update-check.example   /beacon?id=7f3a`,
-  },
-  {
-    group: 'soc analysis',
-    name: 'Endpoint monitoring',
-    tools: 'Sysmon, Wazuh',
-    file: 'sysmon_event_1.xml',
-    desc: 'Watching processes on the machine itself, where the attack actually runs. Office spawning PowerShell is a classic red flag.',
-    code: `<EventID>1</EventID>  <!-- process creation -->
-<Image>C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe</Image>
-<CommandLine>powershell -nop -w hidden -enc SQBFAFgA...</CommandLine>
-<ParentImage>C:\\Program Files\\Microsoft Office\\WINWORD.EXE</ParentImage>
-<User>LAB\\jdoe</User>`,
-  },
-  {
-    group: 'soc analysis',
-    name: 'Vulnerability scanning',
-    tools: 'Nmap, OpenVAS',
-    file: 'nmap_fw01.txt',
-    desc: 'Finding the open doors before someone else does, then ranking which to close first.',
-    code: `$ nmap -sV -T4 10.0.0.0/24
-PORT     STATE SERVICE  VERSION
-22/tcp   open  ssh      OpenSSH 8.2p1
-80/tcp   open  http     nginx 1.18.0
-3389/tcp open  ms-wbt-server
-# 3389 exposed on a workstation: first thing to close`,
-  },
   {
     group: 'capture the flag',
     name: 'Web exploitation',
@@ -181,6 +95,7 @@ site:chall.local filetype:pdf "internal"`,
 ]
 
 const active = ref(0)
+const current = computed(() => skills[active.value] ?? skills[0])
 </script>
 
 <style scoped>

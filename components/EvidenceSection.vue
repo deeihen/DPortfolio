@@ -38,7 +38,7 @@ const items = [
     status: 'verified',
     title: 'First three certifications',
     by: 'Cisco · IBM SkillsBuild',
-    body: 'Introduction to Cybersecurity (Cisco), Cybersecurity Fundamentals and Working in a Digital World (IBM SkillsBuild).',
+    body: 'Introduction to Cybersecurity (Cisco), Cybersecurity Fundamentals and Working in a Digital World: Professional Skills (IBM SkillsBuild).',
     result: '3 credentials, all verifiable',
     stat: { value: 3, suffix: ' verified', label: 'certifications earned from Cisco and IBM SkillsBuild' },
   },
@@ -57,6 +57,7 @@ const items = [
     title: 'AppBuildersPH Hackathon: Local AI',
     by: 'team of 3',
     body: 'Built and pitched Booklat, an offline reading-assessment app for Filipino teachers.',
+    result: 'Selected as a wildcard to pitch to the judges',
     stat: { value: 3, suffix: ' of us', label: 'built and pitched Booklat' },
   },
   {
