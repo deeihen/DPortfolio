@@ -1,10 +1,5 @@
 <template>
-  <div>
-    <AmbientBackdrop />
-    <AppNav />
-    <main>
-      <slot />
-    </main>
-    <AppFooter />
-  </div>
+  <main>
+    <slot />
+  </main>
 </template>
