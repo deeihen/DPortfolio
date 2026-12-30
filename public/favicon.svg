@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#07090c"/>
-  <rect x="0.5" y="0.5" width="31" height="31" rx="5.5" fill="none" stroke="#1e2630"/>
-  <path d="M8 10l6 6-6 6" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
-  <rect x="16" y="20" width="9" height="3" fill="#dbe2ea"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- a shield with a terminal prompt: defence and the command line -->
+  <rect width="64" height="64" rx="14" fill="#151719"/>
+  <path d="M32 6 54 14v17c0 14-9 23-22 27C19 54 10 45 10 31V14Z" fill="#f0b23e"/>
+  <path d="m21 23 10 8-10 8" fill="none" stroke="#151719" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 41h11" stroke="#151719" stroke-width="6" stroke-linecap="round"/>
 </svg>
