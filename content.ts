@@ -17,8 +17,8 @@ export const me = {
 export const projects = [
   {
     title: 'RescueLink Taguig', year: '2026', role: 'Backend and documentation, team of 4',
-    summary: 'Residents reach the Command Center of Taguig by live voice, video or chat. Coordinators triage, log and dispatch Police, Fire, Medical or DRRMO from one workspace. In production for the city.',
-    stack: 'Next.js, NestJS, Socket.IO, PostgreSQL, Prisma, Docker, AWS',
+    summary: 'Residents reach the Command Center of Taguig by live voice, video or chat. Coordinators triage each call, log the incident, pinpoint its location and dispatch Police, Fire, Medical or DRRMO from one workspace. In production for the city.',
+    stack: 'Next.js, React, TypeScript, NestJS, Socket.IO, PostgreSQL, Prisma, Docker, AWS',
     links: [
       { label: 'Live site', href: 'https://rescuelinktaguig.com' },
       { label: 'Code', href: 'https://github.com/emergencyadmincenter/rescue-link-taguig' },
@@ -26,18 +26,9 @@ export const projects = [
   },
   {
     title: 'Booklat', year: '2026', role: 'AppBuildersPH Hackathon, team of 3',
-    summary: 'Offline oral-reading assessment for Filipino teachers. On-device speech recognition suggests reading marks, and learner audio never leaves the device.',
+    summary: 'Offline oral-reading assessment for Filipino teachers. On-device speech recognition suggests reading marks, and learner audio never leaves the device. Selected as a wildcard to pitch to the judges.',
     stack: 'Local AI, on-device speech recognition',
     links: [{ label: 'Demo post', href: `${me.linkedin}recent-activity/all/` }],
-  },
-  {
-    title: '.Js', year: '2026', role: 'Solo build',
-    summary: 'A free JavaScript course for complete beginners: 21 short lessons you read, run and check in the browser. No account, and progress stays on your device.',
-    stack: 'Next.js, React, Three.js, GSAP',
-    links: [
-      { label: 'Live site', href: 'https://dotjsv2.vercel.app' },
-      { label: 'Code', href: `${me.github}/dotjs` },
-    ],
   },
   {
     title: 'Paddock 101', year: '2026', role: 'Solo build',
@@ -48,18 +39,27 @@ export const projects = [
       { label: 'Code', href: `${me.github}/Paddock101` },
     ],
   },
+  {
+    title: '.Js', year: '2026', role: 'Solo build',
+    summary: 'A free JavaScript course for complete beginners: 21 short lessons you read, run and check in the browser. No account, and progress stays on your device.',
+    stack: 'Next.js, React, Three.js, GSAP',
+    links: [
+      { label: 'Live site', href: 'https://dotjsv2.vercel.app' },
+      { label: 'Code', href: `${me.github}/dotjs` },
+    ],
+  },
 ]
 
 export const certs = [
   { name: 'Introduction to Cybersecurity', by: 'Cisco', status: 'Earned' },
   { name: 'Cybersecurity Fundamentals', by: 'IBM SkillsBuild', status: 'Earned' },
-  { name: 'Working in a Digital World', by: 'IBM SkillsBuild', status: 'Earned' },
+  { name: 'Working in a Digital World: Professional Skills', by: 'IBM SkillsBuild', status: 'Earned' },
   { name: 'Certified in Cybersecurity', by: 'ISC2', status: 'Target' },
   { name: 'Security+', by: 'CompTIA', status: 'Target' },
 ]
 
 export const education = [
-  { program: 'BS Computer Science', years: '2023 to 2027' },
+  { program: 'BS Computer Science', years: '2023 to 2027 (expected)' },
   { program: 'Senior High School, STEM-PTECH', years: '2021 to 2023' },
 ]
 
